@@ -19,6 +19,7 @@ A powerful, feature-rich table widget for Zabbix dashboards — built to fill th
 | 7.0 | `7.0` |
 | 7.2 | `7.2` |
 | 7.4 | `7.4` |
+| 8.0 | `8.0` |
 
 > ⚠️ Clone the branch that matches your Zabbix version.
 
