@@ -19,6 +19,7 @@ A powerful, feature-rich table widget for Zabbix dashboards — built to fill th
 | 7.0 | `7.0` |
 | 7.2 | `7.2` |
 | 7.4 | `7.4` |
+| 8.0 | `8.0` |
 
 > ⚠️ Clone the branch that matches your Zabbix version.
 
@@ -28,7 +29,7 @@ A powerful, feature-rich table widget for Zabbix dashboards — built to fill th
 
 ```bash
 # Clone into Zabbix modules directory
-git clone -b main https://github.com/gryan337/zabbix-widgets-table \
+git clone -b 8.0 https://github.com/gryan337/zabbix-widgets-table \
   /usr/share/zabbix/ui/modules/zabbix-widgets-table
 ```
 
