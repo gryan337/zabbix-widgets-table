@@ -762,7 +762,7 @@ class CWidgetTableModuleRME extends CWidget {
 		const { parseNumeric = false } = options;
 
 		// Check for hintbox content first (numeric value)
-		const hintboxContent = td.getAttribute('data-hintbox-contents');
+		const hintboxContent = (td.getAttribute('data-hintbox-html') ?? td.getAttribute('data-hintbox-contents'));
 		if (hintboxContent) {
 			const match = hintboxContent.match(/<div class="hintbox-wrap">(.*?)<\/div>/);
 			if (match && match[1]) {
@@ -2848,7 +2848,7 @@ class CWidgetTableModuleRME extends CWidget {
 
 					if (isSparkLine) continue;
 
-					const hintboxContent = td.getAttribute('data-hintbox-contents');
+					const hintboxContent = (td.getAttribute('data-hintbox-html') ?? td.getAttribute('data-hintbox-contents'));
 					if (!hintboxContent) continue;
 
 					const indexStr = td.getAttribute('column-id');
@@ -2973,9 +2973,10 @@ class CWidgetTableModuleRME extends CWidget {
 
 					// Only update hintbox if we calculated a new formatted value
 					if (formatted !== null) {
-						const oldHint = td.getAttribute('data-hintbox-contents');
+						const hintAttr = td.hasAttribute('data-hintbox-html') ? 'data-hintbox-html' : 'data-hintbox-contents';
+						const oldHint = td.getAttribute(hintAttr);
 						const newHint = oldHint.replace(/>.*?</, `>${formatted}<`);
-						td.setAttribute('data-hintbox-contents', newHint);
+						td.setAttribute(hintAttr, newHint);
 					}
 				}
 			}
@@ -4806,7 +4807,7 @@ class CWidgetTableModuleRME extends CWidget {
 		}
 
 		// Try hintbox first (most common case for sortable numeric data)
-		const hintboxContent = cell.getAttribute('data-hintbox-contents');
+		const hintboxContent = (cell.getAttribute('data-hintbox-html') ?? cell.getAttribute('data-hintbox-contents'));
 		if (hintboxContent) {
 			// Faster regex: directly capture the number
 			const match = hintboxContent.match(/>([^<]+)</);
@@ -5099,7 +5100,7 @@ class CWidgetTableModuleRME extends CWidget {
 			this.#visibleRows.forEach(rowObj => {
 				const td = rowObj.row.querySelectorAll('td')[colIndex];
 				if (!td) return;
-				const rawHtml = td.getAttribute('data-hintbox-contents');
+				const rawHtml = (td.getAttribute('data-hintbox-html') ?? td.getAttribute('data-hintbox-contents'));
 				const unit = td.getAttribute('units') || '';
 				if (!rawHtml) return;
 
@@ -6924,7 +6925,7 @@ class CWidgetTableModuleRME extends CWidget {
 			units.push(unitAttr);
 
 			let value = '';
-			const hintboxContents = cell.getAttribute('data-hintbox-contents');
+			const hintboxContents = (cell.getAttribute('data-hintbox-html') ?? cell.getAttribute('data-hintbox-contents'));
 
 			if (hintboxContents) {
 				const match = hintboxContents.match(/>([^<]+)</);
