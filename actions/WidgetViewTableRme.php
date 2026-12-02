@@ -572,14 +572,17 @@ class WidgetViewTableRme extends CControllerDashboardWidgetView {
 			'output' => ['name', 'hostid'],
 			'groupids' => $groupids,
 			'hostids' => $hostids,
-			'tags' => $tags,
-			'evaltype' => $evaltype,
 			'monitored_hosts' => true,
 			'with_monitored_items' => true,
 			'selectHostGroups' => 'extend',
 			'selectTags' => 'extend',
 			'preservekeys' => true
 		];
+
+		if ($tags) {
+			$options['tags'] = $tags;
+			$options['evaltype'] = (int) $this->fields_values['host_tags_evaltype'];
+		}
 
 		$db_hosts = API::Host()->get($options);
 		if ($db_hosts === false) {
@@ -790,7 +793,7 @@ class WidgetViewTableRme extends CControllerDashboardWidgetView {
 
 		if (array_key_exists('item_tags', $column) && $column['item_tags']) {
 			$options['tags'] = $column['item_tags'];
-			$options['evaltype'] = $column['item_tags_evaltype'];
+			$options['evaltype'] = (int) $column['item_tags_evaltype'];
 		}
 
 		if (!empty($this->filteredItemids) && !(count($this->filteredItemids) == 1 && $this->filteredItemids[0] == '000000')) {
